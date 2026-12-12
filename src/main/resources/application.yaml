@@ -20,4 +20,4 @@ spring:
 
 jwt:
   secret-key: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION}
+  expiration: 86400000
