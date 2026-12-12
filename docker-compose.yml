@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres
+    container_name: notes_pg
+    environment:
+      POSTGRES_DB: notes_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+
+    ports:
+      - '5432:5432'
+
+  notes_io:
+    build:
+      network: host
+      context: ./
+      dockerfile: Dockerfile
+
+    environment:
+      - DB_URL=jdbc:postgresql://notes_pg:5432/notes_db
+      - DB_PASSWORD=password
+      - DB_USERNAME=user
+      - JWT_SECRET="cndhfshvcjkdnfiuvbdfjnvhdfuhbvjhfdvjbfvhjdfkbvdfvjk"
+
+    ports:
+      - '8080:8080'
+
+    depends_on:
+      - postgres

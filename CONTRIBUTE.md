@@ -9,3 +9,7 @@
 - Run the Image:
     - `docker run -e DB_URL=jdbc:postgresql://notes_pg:5432/notes_db -e DB_PASSWORD=password -e DB_USERNAME=user -e JWT_SECRET="cndhfshvcjkdnfiuvbdfjnvhdfuhbvjhfdvjbfvhjdfkbvdfvjk" --network notes_network -p 8080:8080 notes_io`
 
+## Docker-Compose Installation
+- Install Docker & Docker-Compose
+- Run:
+    - `docker compose up`
