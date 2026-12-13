@@ -25,15 +25,37 @@ jobs:
                 tags: krisharma955/notes-io-backend:${{ github.sha }}
 
             - name: Deploy to AWS EC2
-              run: | 
-                printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
-                chmod 700 /home/runner/ssh_key
-                ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@16.179.65.26 -t "docker rm -f notes-api || true && docker run -d \
-                --name notes-api \
-                -p 8080:8080 \
-                -e DB_URL='${{ secrets.DB_URL }}' \
-                -e DB_USERNAME='${{ secrets.DB_USERNAME }}' \
-                -e DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
-                -e JWT_SECRET='${{ secrets.JWT_SECRET }}' \
-                krisharma955/notes-io-backend:${{ github.sha }}"
+              uses: appleboy/ssh-action@v1.2.0
+              with:
+                host: 16.179.65.26
+                username: ubuntu
+                key: ${{ secrets.SSH_PRIVATE_KEY }}
+                script: |
+                    docker pull krisharma955/notes-io-backend:${{ github.sha }}
+                    
+                    docker rm -f notes-api || true
+
+                    docker run -d \
+                    --name notes-api \
+                    --restart unless-stopped \
+                    -p 8080:8080 \
+                    -e DB_URL='${{ secrets.DB_URL }}' \
+                    -e DB_USERNAME='${{ secrets.DB_USERNAME }}' \
+                    -e DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
+                    -e JWT_SECRET='${{ secrets.JWT_SECRET }}' \
+                    krisharma955/notes-io-backend:${{ github.sha }}
+
+                    
+            # - name: Deploy to AWS EC2
+            #   run: | 
+            #     printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
+            #     chmod 700 /home/runner/ssh_key
+            #     ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@16.179.65.26 -t "docker rm -f notes-api || true && docker run -d \
+            #     --name notes-api \
+            #     -p 8080:8080 \
+            #     -e DB_URL='${{ secrets.DB_URL }}' \
+            #     -e DB_USERNAME='${{ secrets.DB_USERNAME }}' \
+            #     -e DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
+            #     -e JWT_SECRET='${{ secrets.JWT_SECRET }}' \
+            #     krisharma955/notes-io-backend:${{ github.sha }}"
 
