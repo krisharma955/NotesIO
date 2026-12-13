@@ -26,7 +26,7 @@ jobs:
 
             - name: Deploy to AWS EC2
               run: | 
-                echo "${{ secrets.SSH_PRIVATE_KEY }}" &> ~/ssh_key
+                printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
                 chmod 700 /home/runner/ssh_key
                 ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@16.179.65.26 -t "docker stop notes-api && docker run -d \
                 --name notes-api \
