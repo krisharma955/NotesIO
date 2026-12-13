@@ -8,7 +8,7 @@ public class HealthCheckController {
 
     @GetMapping("/health-check")
     public String healthCheck() {
-        return "Health-Check!";
+        return "Health-Check-OK!";
     }
 
 }
