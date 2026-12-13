@@ -1,147 +1,120 @@
-<div align="center">
+# NotesIO
 
-# 📝 Notes API
+A REST API for managing personal notes, built with Java 21 and Spring Boot.
 
-**A secure, fast, and feature-rich REST API for managing personal notes.**
-
-[![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens)](https://jwt.io/)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)](https://notes-api-1-gng7.onrender.com)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![AWS EC2](https://img.shields.io/badge/Deployed%20on-AWS%20EC2-FF9900?logo=amazonaws&logoColor=white)](https://aws.amazon.com/ec2/)
 
-🔗 **Live API** → [notes-api-1-gng7.onrender.com](https://notes-api-1-gng7.onrender.com)
-📘 **Swagger Docs** → [/swagger-ui/index.html](https://notes-api-1-gng7.onrender.com/swagger-ui/index.html)
+## Features
 
-</div>
+- JWT-based user authentication
+- Create, retrieve, update, and soft-delete notes
+- Pin and unpin notes
+- Archive and restore notes
+- Search notes by keyword
+- Sort and paginate note listings
+- View, update, and soft-delete user accounts
+- OpenAPI documentation with Swagger UI
 
----
+## Tech Stack
 
-## 🛠 Tech Stack
+- Java 21
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- PostgreSQL
+- JWT (JJWT)
+- MapStruct
+- Lombok
+- Springdoc OpenAPI
+- Docker
+- AWS EC2
+- GitHub Actions
 
-| Layer | Technology |
-|---|---|
-| Language | Java 21 |
-| Framework | Spring Boot (Web, Data JPA, Security, Validation) |
-| Database | PostgreSQL |
-| Auth | JWT (JJWT) |
-| Mapping | MapStruct + Lombok |
-| Docs | Springdoc OpenAPI (Swagger UI) |
-| Deployment | Docker, Render |
+## API Endpoints
 
----
+### Authentication
 
-## ✨ Features
-
-### 🔐 Authentication
-- Signup and login with JWT-based stateless authentication.
-- Passwords hashed with BCrypt.
-
-### 🗒️ Notes Management
-- Create, read, update, and soft-delete notes.
-- 📌 Pin / unpin notes.
-- 🗃️ Archive / restore notes.
-
-### 🔍 Search, ↕️ Sort & 📄 Pagination
-> The core of how notes are queried and browsed.
-
-| Capability | How it works |
-|---|---|
-| **Search** | Filter notes by keyword — matches note title, case-insensitive |
-| **Sort** | Sort by any field (`createdAt`, `title`, etc.), ascending or descending |
-| **Pagination** | Control page number and page size for note listings |
-
-```http
-GET /api/notes?keyword=meeting&page=0&size=10&sortBy=createdAt&direction=desc
-```
-
-### 👤 User Profile
-- View and update profile (name, password).
-- Soft-delete account.
-
----
-
-## 📡 API Endpoints
-
-### 🔐 Auth
 | Method | Endpoint | Description |
-|:---:|---|---|
-| `POST` | `/api/auth/signup` | Register a new user |
-| `POST` | `/api/auth/login` | Login and receive JWT |
+|---|---|---|
+| POST | `/api/auth/signup` | Register a user |
+| POST | `/api/auth/login` | Authenticate and receive a JWT |
 
-### 🗒️ Notes
+### Notes
+
 | Method | Endpoint | Description |
-|:---:|---|---|
-| `POST` | `/api/notes` | Create a new note |
-| `GET` | `/api/notes/{id}` | Get a note by ID |
-| `GET` | `/api/notes` | Get all notes 🔍 search · ↕️ sort · 📄 paginate |
-| `PATCH` | `/api/notes/{id}` | Update a note |
-| `DELETE` | `/api/notes/{id}` | Soft-delete a note |
-| `PATCH` | `/api/notes/{id}/pin` | 📌 Pin or unpin a note |
-| `PATCH` | `/api/notes/{id}/archive` | 🗃️ Archive or restore a note |
+|---|---|---|
+| POST | `/api/notes` | Create a note |
+| GET | `/api/notes` | List notes with search, sorting, and pagination |
+| GET | `/api/notes/{id}` | Retrieve a note |
+| PATCH | `/api/notes/{id}` | Update a note |
+| DELETE | `/api/notes/{id}` | Soft-delete a note |
+| PATCH | `/api/notes/{id}/pin` | Pin or unpin a note |
+| PATCH | `/api/notes/{id}/archive` | Archive or restore a note |
 
-### 👤 Users
+### Users
+
 | Method | Endpoint | Description |
-|:---:|---|---|
-| `GET` | `/api/users/me` | Get current user profile |
-| `PATCH` | `/api/users` | Update current user profile |
-| `DELETE` | `/api/users` | Soft-delete current user |
+|---|---|---|
+| GET | `/api/users/me` | Retrieve the authenticated user's profile |
+| PATCH | `/api/users` | Update the authenticated user's profile |
+| DELETE | `/api/users` | Soft-delete the authenticated user's account |
 
-📘 Full request/response schemas are available in the [Swagger UI](https://notes-api-1-gng7.onrender.com/swagger-ui/index.html).
+## Authentication
 
----
-
-## 🔑 Authentication
-
-All endpoints except `/api/auth/**` require a valid JWT, sent via the `Authorization` header:
+Protected endpoints require a JWT in the `Authorization` header:
 
 ```http
 Authorization: Bearer <token>
 ```
 
----
+## Configuration
 
-## 🚀 Running Locally
-
-### Prerequisites
-- ☕ Java 21
-- 🐘 PostgreSQL
-- 📦 Maven (or use the included `mvnw` wrapper)
-
-### Environment Variables
 | Variable | Description |
 |---|---|
-| `DB_URL` | PostgreSQL JDBC URL |
-| `DB_USERNAME` | Database username |
-| `DB_PASSWORD` | Database password |
-| `JWT_SECRET` | Secret key for signing JWTs |
-| `JWT_EXPIRATION` | Token expiration time (ms) |
+| `DB_URL` | PostgreSQL JDBC connection URL |
+| `DB_USERNAME` | PostgreSQL username |
+| `DB_PASSWORD` | PostgreSQL password |
+| `JWT_SECRET` | Secret used to sign JWTs |
 
-### Build & Run
+## Run Locally
+
+**Prerequisites:** Java 21 and PostgreSQL.
+
+Build:
+
 ```bash
-./mvnw clean package -DskipTests
-java -jar target/Notes-API-0.0.1-SNAPSHOT.jar
+./mvnw clean package
 ```
 
-### 🐳 Run with Docker
+Run:
+
 ```bash
-docker build -t notes-api .
-docker run -p 8080:8080 --env-file .env notes-api
+export DB_URL="jdbc:postgresql://localhost:5432/notes_db"
+export DB_USERNAME="your_username"
+export DB_PASSWORD="your_password"
+export JWT_SECRET="replace_with_a_long_random_secret"
+
+./mvnw spring-boot:run
 ```
 
----
+## Run with Docker
 
-## ☁️ Deployment
+```bash
+docker compose up --build
+```
 
-<div align="center">
+## Deployment
 
-The API is deployed on **Render** and live at:
+The backend is deployed on AWS EC2. GitHub Actions builds the Docker image, pushes it to Docker Hub, and deploys the image to the EC2 instance over SSH.
 
-### 🔗 [notes-api-1-gng7.onrender.com](https://notes-api-1-gng7.onrender.com)
+## Links
 
-Interactive API documentation via Swagger UI:
-
-### 📘 [/swagger-ui/index.html](https://notes-api-1-gng7.onrender.com/swagger-ui/index.html)
-
-</div>
+- [Live API](http://16.179.65.26:8080)
+- [Swagger UI](http://16.179.65.26:8080/swagger-ui/index.html)
+- [Web Application](https://notes-io-zeta.vercel.app/login)
+- [Contribution Guide](contribute.md)
